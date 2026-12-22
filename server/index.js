@@ -3,6 +3,8 @@ import cors from 'cors'
 import 'dotenv/config'
 import express from 'express'
 import mongoose from 'mongoose'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import authRoutes from './routes/authRoutes.js'
 import activityRoutes from './routes/activityRoutes.js'
 import importRoutes from './routes/importRoutes.js'
@@ -14,7 +16,7 @@ import notificationRoutes from './routes/notificationRoutes.js'
 import industryRoutes from './routes/industryRoutes.js'
 
 const app = express()
-const port = Number(process.env.PORT) || 5000
+const port = process.env.PORT || 5000
 const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173'
 const mongoUri = process.env.MONGODB_URI
 
@@ -47,6 +49,19 @@ app.use('/api/templates', templateRoutes)
 app.use('/api/settings', settingsRoutes)
 app.use('/api/notifications', notificationRoutes)
 app.use('/api/industries', industryRoutes)
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const clientDist = path.resolve(__dirname, '../client/dist')
+
+app.use(express.static(clientDist))
+
+app.use((request, response, next) => {
+  if (request.method !== 'GET' || request.path.startsWith('/api')) {
+    return next()
+  }
+
+  return response.sendFile(path.join(clientDist, 'index.html'))
+})
 
 app.use((request, response) => {
   response.status(404).json({
