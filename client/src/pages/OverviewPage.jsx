@@ -97,17 +97,25 @@ function OverviewPage({ project, leads, leadsTotal }) {
             </ul>
           </section>
 
-          <section className="flex flex-col rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <section className="flex h-full flex-col rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
             <h2 className="text-sm font-semibold">Приоритеты</h2>
-            <ul className="mt-4 flex flex-1 flex-col justify-between gap-3">
+            <ul className="mt-4 flex flex-1 flex-col">
               {priorities.map(item => (
-                <li key={item.key}>
+                <li
+                  key={item.key}
+                  className="flex flex-1 flex-col justify-center border-b border-[var(--border)] last:border-b-0">
                   <div className="flex items-center justify-between text-sm">
                     <span className="flex items-center gap-2">
                       <span className={`h-2.5 w-2.5 rounded-full ${item.color}`} />
                       {item.label}
                     </span>
                     <span className="font-semibold">{item.value}</span>
+                  </div>
+                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-[var(--surface-2)]">
+                    <div
+                      className={`h-full rounded-full ${item.color}`}
+                      style={{ width: `${Math.round((item.value / Math.max(total, 1)) * 100)}%` }}
+                    />
                   </div>
                 </li>
               ))}
