@@ -97,9 +97,9 @@ function OverviewPage({ project, leads, leadsTotal }) {
             </ul>
           </section>
 
-          <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <section className="flex flex-col rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
             <h2 className="text-sm font-semibold">Приоритеты</h2>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-4 flex flex-1 flex-col justify-evenly gap-3">
               {priorities.map(item => (
                 <li key={item.key}>
                   <div className="flex items-center justify-between text-sm">
