@@ -1,0 +1,21 @@
+# Зависимости
+node_modules/
+
+# Сборки
+client/dist/
+
+# Переменные окружения и секреты
+server/.env
+client/.env
+
+# Логи npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Файлы ОС и редакторов
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
