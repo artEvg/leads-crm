@@ -109,4 +109,16 @@ router.post('/read-all', async (request, response, next) => {
   }
 })
 
+router.delete('/', async (request, response, next) => {
+  try {
+    await Notification.deleteMany({
+      userId: request.user.id,
+    })
+
+    return response.status(204).end()
+  } catch (error) {
+    return next(error)
+  }
+})
+
 export default router

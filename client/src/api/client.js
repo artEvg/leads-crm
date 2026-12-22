@@ -123,6 +123,11 @@ export const notificationApi = {
       method: 'POST',
     })
   },
+  clearAll() {
+    return request('/notifications', {
+      method: 'DELETE',
+    })
+  },
 }
 
 export const industryApi = {

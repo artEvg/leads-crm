@@ -309,6 +309,7 @@ function App() {
   const [notifications, setNotifications] = useState([])
   const [unreadCount, setUnreadCount] = useState(0)
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
+  const [isClearingNotifications, setIsClearingNotifications] = useState(false)
 
   useEffect(() => {
     document.documentElement.classList.remove('theme-light', 'theme-dark')
@@ -416,6 +417,27 @@ function App() {
     }
   }
 
+  async function handleClearNotifications() {
+    if (notifications.length === 0) return
+
+    if (!window.confirm('Очистить все уведомления?')) return
+
+    setIsClearingNotifications(true)
+
+    try {
+      await notificationApi.clearAll()
+
+      setNotifications([])
+      setUnreadCount(0)
+
+      toast.success('Уведомления очищены')
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Не удалось очистить уведомления')
+    } finally {
+      setIsClearingNotifications(false)
+    }
+  }
+
   function toggleTheme() {
     const nextTheme = theme === 'light' ? 'dark' : 'light'
 
@@ -489,11 +511,35 @@ function App() {
             </button>
 
             {isNotificationsOpen && (
-              <div className="absolute right-0 z-50 mt-2 w-80 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-xl">
+              <div className="absolute right-0 z-50 mt-2 w-80 rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-xl">
+                <div className="flex items-center justify-between border-b border-[var(--border)] px-3 py-2">
+                  <p className="text-sm font-semibold">Уведомления</p>
+
+                  <button
+                    type="button"
+                    onClick={handleClearNotifications}
+                    disabled={isClearingNotifications || notifications.length === 0}
+                    title="Очистить все уведомления"
+                    aria-label="Очистить все уведомления"
+                    className="rounded-lg p-1.5 text-[var(--muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-40">
+                    <svg
+                      aria-hidden="true"
+                      className="h-4 w-4"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      viewBox="0 0 24 24">
+                      <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+
                 {notifications.length === 0 ? (
                   <p className="p-3 text-sm text-[var(--muted)]">Уведомлений пока нет</p>
                 ) : (
-                  <ul className="max-h-96 space-y-1 overflow-y-auto">
+                  <ul className="max-h-96 space-y-1 overflow-y-auto p-2">
                     {notifications.map(notification => (
                       <li key={notification._id} className="rounded-lg p-3 text-sm hover:bg-[var(--surface-2)]">
                         <p className="font-medium">{notification.title}</p>
